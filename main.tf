@@ -38,5 +38,14 @@ resource "aws_dynamodb_global_secondary_index" "dynamodb_global_secondary_indice
       write_capacity_units = provisioned_throughput.value.write_capacity_units
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

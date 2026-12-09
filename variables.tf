@@ -20,6 +20,10 @@ Optional:
     - provisioned_throughput (block):
         - read_capacity_units (optional)
         - write_capacity_units (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -44,6 +48,11 @@ EOT
       read_capacity_units  = optional(number)
       write_capacity_units = optional(number)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
